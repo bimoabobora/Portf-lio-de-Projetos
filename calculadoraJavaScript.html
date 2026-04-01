@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Top</title>
+</head>
+<style>
+    
+    
+        
+    
+    input{
+        width:63px
+    }
+    p{
+        display: inline;
+    }
+    z{
+        display:inline;
+        
+    }
+</style>
+<body>
+    <center>
+    <div id="teste"></div><div id='teste2'></br>
+    <p><input type="button" value="9" id="number9" onclick="clique(9)"></p> 
+    <p><input type="button" value="8" id="number8" onclick="clique(8)"></p>
+    <p><input type="button" value="7" id="number7" onclick="clique(7)"></p> <input type="button" value='-' id='menos' onclick='menosc()'> <input type='button' value='/' id='divisao' onclick="divc()"></br> 
+    <z><input type='button' value='6' id='number6' onclick="clique(6)"></z>
+    <z><input type='button' value='5' id='number5' onclick="clique(5)"></z>
+    <z><input type='button' value='4' id='number4' onclick="clique(4)"></z> <input type='button' value='+' id='soma' onclick="somac()"> <input type='button' value='x' id='vezes' onclick="multic()"></br>
+    <x><input type='button' value='3' id='number3' onclick="clique(3)"></x>
+    <x><input type='button' value='2' id='number2' onclick="clique(2)"></x>
+    <x><input type='button' value='1' id='number1' onclick="clique(1)"></x> <input type="button" value="=" id="igual" onclick="result()">
+    <input type="button" value="c" id="apaga" onclick="clean()" >
+    </center>
+    <script>
+       var tst =  window.document.getElementById('teste')
+      
+    function clique(n){
+        tst.innerText += n
+    }
+    function multic(){
+        tst.innerText += '*'
+    }
+    function divc(){
+        tst.innerText += '/'
+    }
+    function menosc(){
+        tst.innerText += '-'
+    }
+    function somac(){
+        tst.innerText += '+'
+    }
+    function result(){
+        var resultado = tst.textContent
+        var resultado2 = eval(resultado)
+        tst.innerText += ' = ' + resultado2.toFixed(3)
+    }
+    function clean(){
+        tst.innerText = ''
+    }
+
+
+    </script>
+    
+</body>
+</html>

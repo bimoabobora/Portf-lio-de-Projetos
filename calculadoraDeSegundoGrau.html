@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<style>
+    body{
+        background-color: rgb(186, 118, 250);
+        font-style: italic;
+        font-size: 20pt;
+       
+    }
+    
+    button{
+        color: #8b1cf1;
+        
+        
+    }
+
+    h{
+        font-size:30pt;
+    }
+
+    p{
+        display: inline;
+        
+    }
+
+    p2{
+        display: inline;
+    }
+
+    input{
+        width: 150px;
+    }
+</style>
+<body>
+    <h>Calculadora De equação de segundo grau</h></br>
+    Valor de A <input type="number" Id="box"></br>
+    Valor de B <input type="number" id="box2"></br>
+    Valor de C <input type="number" id="box3"><input type="button"  id="botao" value="resultado" onclick="clique()"></br>
+    <p>X(1)= </p><p id="Result"></p></br>
+    <p2>X(2)= </p2><p2 id="Result2"></p2>
+    <script>
+        // pega o valores de a, b e c
+        var co = window.document.getElementById('box')
+        var co2 = window.document.getElementById('box2')
+        var co3 = window.document.getElementById('box3')
+        var ans = window.document.getElementById('Result')
+        var ans2 = window.document.getElementById('Result2')
+        window.document.getElementById('botao').style.background = '#8b1cf1';
+        
+
+        function clique() {
+            // pegar os coeficiente
+            var a = Number(co.value)
+            var b = Number(co2.value)
+            var c = Number(co3.value) 
+
+            // verificar se o A não e zero
+            if (a == 0){
+              ans.innerText= 'coeficiente A não pode ser 0'
+              ans.style.color = 'red'
+            
+                return
+            }
+
+            // calcular o delta 
+            var delta = b*b - 4*a*c
+            if(delta < 0){
+                ans.innerText = 'raiz negativa, não tem solução'
+                ans2.innerText = ''
+                ans.style.color = 'red'
+                return
+            }
+            
+         // calcular a resposta e colocar no site
+                
+            var resposta = (-b + Math.sqrt(delta))/(2*a)
+            var resposta2 = (-b - Math.sqrt(delta))/(2*a)
+            ans.innerText = resposta.toFixed(3)
+            ans2.innerText = resposta2.toFixed(3)
+            ans.style.color  = 'green'
+            ans2.style.color = 'green'
+        }
+    </script>
+</body> 
+</html>
